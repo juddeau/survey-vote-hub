@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Survey Vote Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <div>
+            <h1>Survey Vote Hub</h1>
+            <p>Мини-платформа для создания опросов и голосований</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="card">
+            <h2>Создать опрос</h2>
+
+            <label>
+                Название опроса
+                <input id="pollTitle" type="text" placeholder="Например: Какой язык программирования удобнее?">
+            </label>
+
+            <label>
+                Вариант 1
+                <input class="optionInput" type="text" placeholder="Java">
+            </label>
+
+            <label>
+                Вариант 2
+                <input class="optionInput" type="text" placeholder="JavaScript">
+            </label>
+
+            <label>
+                Вариант 3
+                <input class="optionInput" type="text" placeholder="Python">
+            </label>
+
+            <button onclick="createPoll()">Создать опрос</button>
+        </section>
+
+        <section class="card">
+            <h2>Список опросов</h2>
+            <div id="pollsContainer" class="polls"></div>
+        </section>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
