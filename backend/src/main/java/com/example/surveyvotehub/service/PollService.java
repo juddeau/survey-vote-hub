@@ -15,19 +15,22 @@ public class PollService {
         return polls;
     }
 
-    public Poll createPoll(String title, List<String> options) {
-        Poll poll = new Poll(nextId++, title, options);
+    public Poll createPoll(String title, List<Poll.QuestionRequest> questions) {
+        Poll poll = new Poll(nextId++, title, questions);
         polls.add(poll);
         return poll;
     }
 
-    public Poll vote(Long pollId, int optionIndex) {
-        Poll poll = polls.stream()
+    public Poll submitAnswers(Long pollId, List<Integer> answers) {
+        Poll poll = findPollById(pollId);
+        poll.submitAnswers(answers);
+        return poll;
+    }
+
+    private Poll findPollById(Long pollId) {
+        return polls.stream()
                 .filter(item -> item.getId().equals(pollId))
                 .findFirst()
                 .orElseThrow();
-
-        poll.vote(optionIndex);
-        return poll;
     }
 }

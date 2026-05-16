@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/polls")
+@RequestMapping(value = "/api/polls", produces = "application/json;charset=UTF-8")
 @CrossOrigin(origins = "*")
 public class PollController {
     private final PollService pollService;
@@ -23,17 +23,23 @@ public class PollController {
 
     @PostMapping
     public Poll createPoll(@RequestBody CreatePollRequest request) {
-        return pollService.createPoll(request.title(), request.options());
+        return pollService.createPoll(request.title(), request.questions());
     }
 
-    @PostMapping("/{pollId}/vote/{optionIndex}")
-    public Poll vote(
+    @PostMapping("/{pollId}/submit")
+    public Poll submitAnswers(
             @PathVariable Long pollId,
-            @PathVariable int optionIndex
+            @RequestBody SubmitAnswersRequest request
     ) {
-        return pollService.vote(pollId, optionIndex);
+        return pollService.submitAnswers(pollId, request.answers());
     }
 
-    public record CreatePollRequest(String title, List<String> options) {
+    public record CreatePollRequest(
+            String title,
+            List<Poll.QuestionRequest> questions
+    ) {
+    }
+
+    public record SubmitAnswersRequest(List<Integer> answers) {
     }
 }

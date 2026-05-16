@@ -6,16 +6,17 @@ import java.util.List;
 public class Poll {
     private Long id;
     private String title;
-    private List<Option> options = new ArrayList<>();
+    private List<Question> questions = new ArrayList<>();
 
     public Poll() {
     }
 
-    public Poll(Long id, String title, List<String> optionTexts) {
+    public Poll(Long id, String title, List<QuestionRequest> questionRequests) {
         this.id = id;
         this.title = title;
-        for (String text : optionTexts) {
-            this.options.add(new Option(text, 0));
+
+        for (QuestionRequest questionRequest : questionRequests) {
+            this.questions.add(new Question(questionRequest.text(), questionRequest.options()));
         }
     }
 
@@ -27,13 +28,43 @@ public class Poll {
         return title;
     }
 
-    public List<Option> getOptions() {
-        return options;
+    public List<Question> getQuestions() {
+        return questions;
     }
 
-    public void vote(int optionIndex) {
-        if (optionIndex >= 0 && optionIndex < options.size()) {
-            options.get(optionIndex).votes++;
+    public void submitAnswers(List<Integer> answers) {
+        for (int i = 0; i < answers.size() && i < questions.size(); i++) {
+            questions.get(i).vote(answers.get(i));
+        }
+    }
+
+    public static class Question {
+        private String text;
+        private List<Option> options = new ArrayList<>();
+
+        public Question() {
+        }
+
+        public Question(String text, List<String> optionTexts) {
+            this.text = text;
+
+            for (String optionText : optionTexts) {
+                this.options.add(new Option(optionText, 0));
+            }
+        }
+
+        public String getText() {
+            return text;
+        }
+
+        public List<Option> getOptions() {
+            return options;
+        }
+
+        public void vote(int optionIndex) {
+            if (optionIndex >= 0 && optionIndex < options.size()) {
+                options.get(optionIndex).votes++;
+            }
         }
     }
 
@@ -56,5 +87,8 @@ public class Poll {
         public int getVotes() {
             return votes;
         }
+    }
+
+    public record QuestionRequest(String text, List<String> options) {
     }
 }

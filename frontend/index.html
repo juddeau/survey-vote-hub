@@ -2,52 +2,47 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Survey Vote Hub</title>
+    <title>Создание опросов</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="page">
     <header class="header">
-        <div>
-            <h1>Survey Vote Hub</h1>
-            <p>Мини-платформа для создания опросов и голосований</p>
-        </div>
+        <h1>Создание опросов</h1>
+        <p>Создавайте вопросы, добавляйте варианты ответа и просматривайте статистику голосования</p>
     </header>
 
-    <main class="main">
+    <main class="layout">
         <section class="card">
-            <h2>Создать опрос</h2>
+            <h2>Новый опрос</h2>
 
             <label>
                 Название опроса
-                <input id="pollTitle" type="text" placeholder="Например: Какой язык программирования удобнее?">
+                <input id="pollTitle" type="text" placeholder="Например: Опрос по дизайну сайта">
             </label>
 
-            <label>
-                Вариант 1
-                <input class="optionInput" type="text" placeholder="Java">
-            </label>
+            <div id="questionsBox"></div>
 
-            <label>
-                Вариант 2
-                <input class="optionInput" type="text" placeholder="JavaScript">
-            </label>
-
-            <label>
-                Вариант 3
-                <input class="optionInput" type="text" placeholder="Python">
-            </label>
-
-            <button onclick="createPoll()">Создать опрос</button>
+            <div class="actions">
+                <button id="addQuestionButton" class="secondary-button" type="button">Добавить вопрос</button>
+                <button id="createPollButton" type="button">Сохранить опрос</button>
+            </div>
         </section>
 
         <section class="card">
             <h2>Список опросов</h2>
-            <div id="pollsContainer" class="polls"></div>
+            <div id="pollsList" class="polls-list"></div>
         </section>
     </main>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <button id="closeModalButton" class="close-button" type="button">×</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
 </div>
 
-<script src="script.js"></script>
+<script src="script.js?v=40"></script>
 </body>
 </html>

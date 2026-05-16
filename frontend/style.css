@@ -4,122 +4,296 @@
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6fb;
-    color: #1f2937;
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    background: #f4f8fc;
+    color: #182b3f;
 }
 
 .page {
-    max-width: 1100px;
+    max-width: 1160px;
     margin: 0 auto;
-    padding: 32px 20px;
+    padding: 30px 18px;
 }
 
 .header {
-    background: linear-gradient(135deg, #2563eb, #7c3aed);
-    color: white;
+    background: linear-gradient(135deg, #eaf6ff, #ffffff);
+    border: 1px solid #d7e8f7;
+    border-radius: 28px;
     padding: 32px;
-    border-radius: 20px;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 30px rgba(58, 125, 190, 0.08);
 }
 
 .header h1 {
     margin: 0 0 8px;
-    font-size: 36px;
+    color: #12385f;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.8px;
 }
 
 .header p {
     margin: 0;
-    opacity: 0.9;
+    color: #5c7288;
+    font-size: 17px;
 }
 
-.main {
+.layout {
     display: grid;
-    grid-template-columns: 360px 1fr;
-    gap: 24px;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 22px;
+    align-items: start;
 }
 
 .card {
-    background: white;
+    background: #ffffff;
+    border: 1px solid #dceaf7;
+    border-radius: 26px;
     padding: 24px;
-    border-radius: 18px;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 14px 34px rgba(58, 125, 190, 0.08);
 }
 
 .card h2 {
     margin-top: 0;
+    color: #12385f;
+    font-size: 26px;
+    letter-spacing: -0.4px;
 }
 
 label {
     display: block;
     margin-bottom: 14px;
-    font-weight: 600;
+    font-weight: 700;
+    color: #234764;
 }
 
 input {
     width: 100%;
-    margin-top: 6px;
-    padding: 12px;
-    border: 1px solid #d1d5db;
-    border-radius: 10px;
-    font-size: 14px;
+    margin-top: 7px;
+    padding: 15px;
+    border: 1px solid #c7ddec;
+    border-radius: 16px;
+    background: #fbfdff;
+    color: #182b3f;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #4b9fe1;
+    box-shadow: 0 0 0 4px rgba(75, 159, 225, 0.14);
+}
+
+.question-card {
+    background: #f8fbff;
+    border: 1px solid #dceaf7;
+    border-radius: 22px;
+    padding: 18px;
+    margin-top: 16px;
+    animation: fadeUp 0.18s ease-out;
+}
+
+.question-card h3 {
+    margin: 0 0 14px;
+    color: #12385f;
+    font-size: 21px;
+}
+
+.options-box {
+    display: grid;
+    gap: 10px;
+}
+
+.option-row {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 10px;
+    align-items: center;
+}
+
+.option-marker {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #9fc2df;
+    border-radius: 50%;
+}
+
+.option-row input {
+    margin-top: 0;
 }
 
 button {
     border: none;
-    border-radius: 10px;
-    padding: 11px 16px;
-    background: #2563eb;
+    border-radius: 16px;
+    padding: 15px 18px;
+    background: #2f8edb;
     color: white;
-    font-weight: 700;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
     cursor: pointer;
+    transition: 0.15s;
 }
 
 button:hover {
-    background: #1d4ed8;
+    transform: translateY(-1px);
+    background: #1f75b9;
 }
 
-.polls {
+.secondary-button {
+    background: #82c4f5;
+}
+
+.secondary-button:hover {
+    background: #5baeea;
+}
+
+.light-button {
+    background: #e8f3fc;
+    color: #21506f;
+}
+
+.light-button:hover {
+    background: #d9ecfa;
+}
+
+.actions {
     display: grid;
-    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
 }
 
-.poll {
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
+.question-actions {
+    margin-top: 12px;
+}
+
+.question-actions button {
+    width: 100%;
+}
+
+.polls-list {
+    display: grid;
+    gap: 14px;
+}
+
+.poll-item {
+    background: #f8fbff;
+    border: 1px solid #dceaf7;
+    border-radius: 20px;
     padding: 18px;
-    background: #fafafa;
 }
 
-.poll h3 {
-    margin-top: 0;
+.poll-item h3 {
+    margin: 0 0 8px;
+    color: #12385f;
+    font-size: 21px;
 }
 
-.option {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    padding: 10px 0;
-    border-top: 1px solid #e5e7eb;
+.poll-item p {
+    margin: 0 0 14px;
+    color: #5c7288;
 }
 
-.option:first-of-type {
-    border-top: none;
-}
-
-.votes {
-    color: #4b5563;
-    font-size: 14px;
-    white-space: nowrap;
+.poll-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
 }
 
 .empty {
-    color: #6b7280;
+    color: #6b7e90;
 }
 
-@media (max-width: 800px) {
-    .main {
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 56, 95, 0.34);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-content {
+    position: relative;
+    width: min(760px, 100%);
+    max-height: 88vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 28px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+}
+
+.close-button {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    background: #e7f3ff;
+    color: #12385f;
+    font-size: 26px;
+}
+
+.modal-question {
+    padding: 16px;
+    margin-top: 14px;
+    border-radius: 18px;
+    background: #f8fbff;
+    border: 1px solid #dceaf7;
+}
+
+.answer-option {
+    display: block;
+    margin: 12px 0;
+    padding: 14px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #dceaf7;
+    cursor: pointer;
+}
+
+.answer-option input {
+    width: auto;
+    margin-right: 10px;
+}
+
+.stat-row {
+    margin-top: 10px;
+    padding: 13px;
+    background: #f8fbff;
+    border: 1px solid #dceaf7;
+    border-radius: 14px;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .actions,
+    .poll-actions {
         grid-template-columns: 1fr;
     }
 }
