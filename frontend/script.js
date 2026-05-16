@@ -10,6 +10,7 @@ const createPollButton = document.getElementById("createPollButton");
 const modal = document.getElementById("modal");
 const modalBody = document.getElementById("modalBody");
 const closeModalButton = document.getElementById("closeModalButton");
+const toast = document.getElementById("toast");
 
 addQuestionButton.addEventListener("click", addQuestion);
 createPollButton.addEventListener("click", createPoll);
@@ -87,7 +88,7 @@ async function createPoll() {
         .filter((question) => question.text && question.options.length >= 2);
 
     if (!title || questions.length === 0) {
-        alert("Введите название опроса и добавьте хотя бы один вопрос с двумя вариантами ответа.");
+        showToast("Введите название опроса и добавьте хотя бы один вопрос с двумя вариантами ответа.", true);
         return;
     }
 
@@ -106,6 +107,7 @@ async function createPoll() {
     questionsBox.innerHTML = "";
     addQuestion();
     await loadPolls();
+    showToast("Опрос успешно создан.");
 }
 
 async function loadPolls() {
@@ -188,7 +190,7 @@ async function submitAnswers(poll) {
         const checked = document.querySelector(`input[name="question-${i}"]:checked`);
 
         if (!checked) {
-            alert("Ответьте на все вопросы перед сохранением.");
+            showToast("Ответьте на все вопросы перед сохранением.", true);
             return;
         }
 
@@ -207,7 +209,7 @@ async function submitAnswers(poll) {
 
     await loadPolls();
     closeModal();
-    alert("Ответы сохранены.");
+    showToast("Опрос успешно пройден.");
 }
 
 function openStatsModal(poll) {
@@ -236,6 +238,15 @@ function openStatsModal(poll) {
     });
 
     openModal();
+}
+
+function showToast(message, isError = false) {
+    toast.textContent = message;
+    toast.className = isError ? "toast error" : "toast";
+
+    setTimeout(() => {
+        toast.classList.add("hidden");
+    }, 2600);
 }
 
 function openModal() {
